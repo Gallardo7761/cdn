@@ -1,14 +1,7 @@
-export default function Header({ search, onSearchChange, count }) {
+export default function Header({ count }) {
   return (
-    <kb-header site="cdn" tag={`archivos públicos · ${count} elementos`}>
-      <input
-        type="search"
-        value={search}
-        onChange={(e) => onSearchChange(e.target.value)}
-        placeholder="Buscar fichero…"
-        aria-label="Buscar fichero"
-        className="search"
-      />
+    <kb-header site="cdn" tag={`archivos públicos · ${count} elementos aquí`}>
+      <a className="kb-btn kb-btn--sm kb-btn--ghost" href="https://www.killobyte.es">er çentro ↗</a>
     </kb-header>
   );
 }
