@@ -3,28 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="https://cdn.killobyte.es/files/theme/v4/img/icono.svg" />
+    <link rel="icon" type="image/svg+xml" href="https://cdn.killobyte.es/files/theme/v5/img/icono.svg" />
     <title>cdn admin</title>
-    <link rel="stylesheet" href="https://cdn.killobyte.es/files/theme/v4/kb.css" />
+    <link rel="stylesheet" href="https://cdn.killobyte.es/files/theme/v5/kb.css" />
     <link rel="stylesheet" href="admin.css" />
-    <script type="module" src="https://cdn.killobyte.es/files/theme/v4/kb.js"></script>
+    <script type="module" src="https://cdn.killobyte.es/files/theme/v5/kb.js"></script>
     <script type="module" src="admin.js"></script>
   </head>
   <body>
     <div class="kb-shell">
-      <kb-header site="cdn" tag="administración" href="#/">
+      <kb-header site="admin" tag="cdn · administración" href="#/">
         <nav class="tabs">
-          <a href="#/">archivos</a>
-          <a href="#edit=config/hub.json">hub</a>
-          <a href="#edit=config/dotme.json">dotme</a>
-          <a href="https://id.killobyte.es/logout">salir</a>
+          <a href="#/" data-tab="files">archivos</a>
+          <a href="#edit=config/hub.json" data-tab="config/hub.json">hub.json</a>
+          <a href="#edit=config/dotme.json" data-tab="config/dotme.json">dotme.json</a>
         </nav>
+        <span class="who"></span>
+        <a class="kb-btn kb-btn--sm kb-btn--ghost" href="https://id.killobyte.es/logout">Salir</a>
       </kb-header>
-      <main class="kb-container">
-        <p id="status" role="status"></p>
+      <main class="kb-container admin">
         <div id="view"></div>
       </main>
       <kb-footer></kb-footer>
     </div>
+
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <dialog class="ask kb-card" id="ask">
+      <form method="dialog">
+        <span class="kb-eyebrow" id="ask-eyebrow"></span>
+        <h2 class="ask__title" id="ask-title"></h2>
+        <p class="ask__text" id="ask-text"></p>
+        <label class="kb-prompt ask__input" id="ask-field"><input id="ask-input" autocomplete="off" spellcheck="false" /></label>
+        <div class="ask__actions">
+          <button class="kb-btn kb-btn--accent kb-btn--sm" value="ok" id="ask-ok">Aceptar</button>
+          <button class="kb-btn kb-btn--ghost kb-btn--sm" value="cancel" formnovalidate>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
